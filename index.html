@@ -1,3 +1,438 @@
-<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Siapa Saya? Dress Up</title><style>*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;color:#23364b;background:#fff8df}header{display:flex;align-items:center;justify-content:space-between;padding:15px 5%;background:#fff}h1{font-size:clamp(22px,4vw,36px);margin:0}small{font-weight:800;letter-spacing:2px;color:#657c83}button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:18px;padding:12px;background:#fff;color:#24384c;box-shadow:0 4px 0 #d4c8a6}button:focus-visible{outline:4px solid #126f9c}main{max-width:1100px;margin:auto;padding:15px;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:center}.stage{position:relative;background:repeating-conic-gradient(from 12deg at 50% 45%,#ffd66b 0deg 24deg,#ffe99e 24deg 48deg);border-radius:30px;text-align:center;min-width:0;padding:10px}.stage svg{width:100%;height:auto;max-height:65vh;filter:drop-shadow(0 6px 2px #9b722c55)}.rack{display:grid;gap:12px}.item{background:#fffdf5;border:3px solid white;min-width:0;padding:8px;touch-action:manipulation}.item svg{width:100%;height:105px;display:block;filter:drop-shadow(0 3px 1px #b9b6a5)}.item.on{background:#d6f3df;border-color:#46a66b}.item.on:after{content:' ✓';color:#167348}.piece{display:none}.piece.on{display:inline;animation:pop .25s ease}@keyframes pop{from{opacity:0}to{opacity:1}}.bottom{text-align:center;padding:10px 15px 24px}.primary{background:#176e86;color:white;box-shadow:0 4px 0 #124c61}.primary:disabled{opacity:.45;cursor:default}.badge{background:#fff;border-radius:30px;padding:8px 16px;font-weight:800;display:inline-block}.reveal{position:absolute;inset:0;display:grid;place-content:center;background:#163b50e8;color:white;border-radius:30px;padding:20px}.reveal[hidden]{display:none}.reveal h2{font-size:36px;margin:10px 0}.reveal p{margin:0 0 16px}#hint{min-height:48px;font-weight:700;font-size:18px}@media(max-width:650px){main{grid-template-columns:1fr 1fr;gap:8px}.stage{grid-column:1/-1;grid-row:1}.stage svg{max-height:42vh}.rack{grid-template-columns:repeat(3,1fr);grid-column:1/-1;gap:7px}.item svg{height:65px}.item{font-size:12px}header{padding:12px}.badge{font-size:13px}}</style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="camo" width="48" height="36" patternUnits="userSpaceOnUse"><rect width="48" height="36" fill="#536d88"/><path d="M0 0H18L25 12 12 20 0 14M32 20L48 10V36H23Z" fill="#243d56"/><path d="M27 0H48V8L35 13M0 27L12 22 20 36H0" fill="#91a9b9"/></pattern><g id="hat"><path d="M-57 10Q-66-34-8-42Q49-48 65-13L56 11Q0-1-57 10Z" fill="#263c56" stroke="#172b42" stroke-width="3"/><path d="M-55 10Q0-1 56 11" fill="none" stroke="#14283b" stroke-width="8"/><circle cx="35" cy="-15" r="10" fill="#e8c66a"/><path d="M35-22V-8M29-13Q35-4 41-13" stroke="#263c56" fill="none" stroke-width="2"/></g><g id="shirt"><path d="M-30-45L-63-33-84 25-59 36-45 6-43 64H43L45 6 59 36 84 25 63-33 30-45 0-25Z" fill="url(#camo)" stroke="#263c56" stroke-width="3"/><path d="M0-25V64M-30-45L-15-20 0-25 15-20 30-45" stroke="#243b53" stroke-width="3" fill="none"/></g><g id="pants"><path d="M-43-45H43L49 64H8L0-8-8 64H-49Z" fill="url(#camo)" stroke="#263c56" stroke-width="3"/><path d="M-43-34H43" stroke="#20374e" stroke-width="7"/></g><g id="vest"><path d="M-42-46L-20-49-12-27H12L20-49 42-46 49 52H-49Z" fill="#273b4d" stroke="#162b3b" stroke-width="3"/><path d="M-30-40V-12M30-40V-12" stroke="#9ba9ad" stroke-width="6"/><rect x="-28" y="-17" width="56" height="20" rx="5" fill="#526878"/><g fill="#526878" stroke="#182c3c" stroke-width="2"><rect x="-40" y="14" width="24" height="29" rx="4"/><rect x="-12" y="14" width="24" height="29" rx="4"/><rect x="16" y="14" width="24" height="29" rx="4"/></g></g><g id="boots" fill="#28333d" stroke="#17232d" stroke-width="3"><path d="M-46-36H-9V27H-63Q-69 13-46 7ZM9-36H46V7Q69 13 63 27H9Z"/><path d="M-40-25H-15M-40-15H-15M15-25H40M15-15H40" stroke="#8a9ba7"/></g><g id="scope"><path d="M-30-35Q0-65 30-35" fill="none" stroke="#5b6265" stroke-width="4"/><rect x="-17" y="-10" width="34" height="20" rx="4" fill="#283d4d"/><g fill="#354e60" stroke="#172c3b" stroke-width="3"><rect x="-38" y="-25" width="28" height="60" rx="9"/><rect x="10" y="-25" width="28" height="60" rx="9"/></g><ellipse cx="-24" cy="33" rx="13" ry="6" fill="#83c5df"/><ellipse cx="24" cy="33" rx="13" ry="6" fill="#83c5df"/></g></defs></svg>
-<header><div><small>MISI PENYAMARAN</small><h1>Siapa Saya?</h1></div><span class="badge" id="count">0 / 6</span></header><main><div class="rack" id="left"></div><div class="stage" id="stage"><svg viewBox="0 0 260 420" aria-label="Watak lelaki kartun"><g stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke"><path d="M87 268H173L178 378H139L130 303 121 378H82Z" fill="#758fa2"/><path d="M82 365H121V395H68Q62 383 82 378ZM139 365H178V378Q198 383 192 395H139Z" fill="#fafafa"/><path d="M89 169Q68 176 61 201L43 263Q39 277 51 281Q62 284 67 270L91 220M171 169Q192 176 199 201L217 263Q221 277 209 281Q198 284 193 270L169 220" fill="#eab28c"/><path d="M88 169L109 158H151L172 169 193 205 172 220 173 270H87L88 220 67 205Z" fill="#f5f0e6"/><rect x="114" y="139" width="32" height="34" rx="10" fill="#d99b76"/><ellipse cx="65" cy="105" rx="13" ry="20" fill="#eab28c"/><ellipse cx="195" cy="105" rx="13" ry="20" fill="#eab28c"/><path d="M65 86Q60 31 130 28Q200 31 195 86L190 123Q183 158 130 164Q77 158 70 123Z" fill="#f3c6a5"/><path d="M66 100Q45 43 88 25Q135 1 178 29Q207 46 195 100L181 68Q144 78 108 51Q99 76 77 79Z" fill="#3b302e"/></g><g fill="#49322e"><path d="M85 86Q101 76 114 85L113 90Q100 85 86 91Z"/><path d="M146 85Q159 76 175 86L174 91Q160 85 147 90Z"/><ellipse cx="101" cy="105" rx="14" ry="12"/><ellipse cx="159" cy="105" rx="14" ry="12"/></g><g fill="white"><circle cx="105" cy="101" r="5"/><circle cx="163" cy="101" r="5"/></g><g fill="#e79b87" opacity=".6"><ellipse cx="84" cy="126" rx="11" ry="6"/><ellipse cx="176" cy="126" rx="11" ry="6"/></g><path d="M125 119Q130 124 135 119M117 137Q130 147 143 137" fill="none" stroke="#a65c50" stroke-width="3" stroke-linecap="round"/><g class="piece" id="p-pants"><use href="#pants" transform="translate(130 313)"/></g><g class="piece" id="p-shirt"><use href="#shirt" transform="translate(130 207)"/></g><g class="piece" id="p-vest"><use href="#vest" transform="translate(130 211)"/></g><g class="piece" id="p-boots"><use href="#boots" transform="translate(130 369)"/></g><g class="piece" id="p-hat"><use href="#hat" transform="translate(130 54) scale(1.12)"/></g><g class="piece" id="p-scope"><use href="#scope" transform="translate(130 230) scale(.66)"/></g></svg><div class="reveal" id="reveal" hidden><small style="color:#ffdc78">MISI BERJAYA!</small><h2>Anggota PASKAL</h2><p>Pasukan Khas Laut</p><button id="close">Lihat watak lengkap</button></div></div><div class="rack" id="right"></div></main><div class="bottom"><div id="hint" aria-live="polite">Pilih atau seret pakaian ke watak misteri.</div><button class="primary" id="finish" disabled>Dedahkan identiti</button> <button id="reset">↻ Ulang</button></div><script>const items=[['hat','Beret','Apakah pekerjaan yang memakai beret ini?'],['shirt','Baju','Apakah yang menarik tentang corak baju ini?'],['pants','Seluar','Di manakah pakaian ini biasanya digunakan?'],['vest','Vest','Apakah fungsi vest ini?'],['boots','Kasut but','Mengapakah watak ini memakai kasut but?'],['scope','Teropong','Apakah kegunaan alat ini?']];const $=id=>document.getElementById(id);let worn=new Set();function equip(k){let item=items.find(x=>x[0]===k);if(!item)return;worn.add(k);$('p-'+k).classList.add('on');$('b-'+k).classList.add('on');$('b-'+k).setAttribute('aria-pressed','true');$('count').textContent=worn.size+' / 6';$('hint').textContent=worn.size===6?'Pakaian lengkap! Siapakah saya?':item[2];$('finish').disabled=worn.size!==6}items.forEach(([k,label],i)=>{let b=document.createElement('button');b.className='item';b.id='b-'+k;b.draggable=true;b.setAttribute('aria-pressed','false');b.innerHTML='<svg viewBox="-95 -75 190 155" aria-hidden="true"><use href="#'+k+'"/></svg>'+label;b.onclick=()=>equip(k);b.ondragstart=e=>e.dataTransfer.setData('text/plain',k);$(i<3?'left':'right').append(b)});$('stage').ondragover=e=>e.preventDefault();$('stage').ondrop=e=>{e.preventDefault();equip(e.dataTransfer.getData('text/plain'))};$('finish').onclick=()=>{$('reveal').hidden=false};$('close').onclick=()=>{$('reveal').hidden=true};$('reset').onclick=()=>{worn.clear();items.forEach(([k])=>{$('p-'+k).classList.remove('on');$('b-'+k).classList.remove('on');$('b-'+k).setAttribute('aria-pressed','false')});$('count').textContent='0 / 6';$('hint').textContent='Pilih atau seret pakaian ke watak misteri.';$('finish').disabled=true;$('reveal').hidden=true};</script></html>
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siapa Saya? — Misi Penyamaran PASKAL</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎖️</text></svg>">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#23364b;--teal:#176e86;--teal-d:#124c61;--cream:#fff8df;--green:#46a66b;--gold:#ffd66b}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4%;background:#fff;box-shadow:0 2px 0 #efe4c4}
+header small{font-weight:800;letter-spacing:2px;color:#657c83;font-size:12px}
+h1{font-size:clamp(20px,3.6vw,34px);margin:0;line-height:1.1}
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:16px;padding:11px 16px;background:#fff;color:#24384c;box-shadow:0 4px 0 #d4c8a6;transition:transform .06s,box-shadow .06s}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #d4c8a6}
+button:focus-visible{outline:4px solid #126f9c;outline-offset:2px}
+.primary{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--teal-d)}
+.primary:disabled{opacity:.45;cursor:default;box-shadow:0 4px 0 #9fb4bb}
+.badge{background:#fff;border:2px solid #eadfbe;border-radius:30px;padding:6px 14px;font-weight:900;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:12px;align-items:center}
+.stage{position:relative;background:repeating-conic-gradient(from 12deg at 50% 45%,var(--gold) 0deg 24deg,#ffe99e 24deg 48deg);border-radius:30px;text-align:center;min-width:0;padding:10px;overflow:hidden}
+.stage svg#char{width:100%;height:auto;max-height:70vh;filter:drop-shadow(0 6px 2px #9b722c55);display:block}
+.rack{display:grid;gap:12px}
+.item{position:relative;background:#fffdf5;border:3px solid #fff;min-width:0;padding:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.item svg{width:100%;height:104px;display:block;filter:drop-shadow(0 3px 1px #b9b6a5);pointer-events:none}
+.item.on{background:#d6f3df;border-color:var(--green)}
+.item.on::after{content:'✓';position:absolute;top:4px;right:9px;color:#167348;font-weight:900;font-size:18px}
+.item.drag{opacity:.4}
+.piece{display:none}
+.piece.on{display:inline;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform-box:fill-box}to{opacity:1}}
+.ghost{position:fixed;z-index:40;width:90px;pointer-events:none;opacity:.9;filter:drop-shadow(0 6px 6px #0004);transform:translate(-50%,-50%)}
+.bottom{text-align:center;padding:10px 15px 26px}
+#hint{min-height:46px;font-weight:700;font-size:17px;max-width:820px;margin:0 auto 10px}
+.reveal{position:absolute;inset:0;display:grid;place-content:center;gap:6px;background:#163b50ee;color:#fff;border-radius:30px;padding:22px;z-index:3;text-align:center}
+.reveal[hidden]{display:none}
+.reveal h2{font-size:clamp(26px,4vw,40px);margin:6px 0}
+.reveal p{margin:0 0 14px;font-size:auto}
+.reveal .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;border-radius:30px}
+.panel{max-width:820px;margin:0 auto;padding:14px 15px 30px}
+.panel[hidden]{display:none}
+.qtop{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.track{flex:1;height:12px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 2px #eadfbe}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#46a66b,#78c793);transition:width .3s}
+.qcard{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 0 #efe4c4}
+.qhead{display:flex;align-items:center;gap:12px}
+.qicon{width:76px;flex:0 0 76px;background:#f4f9f0;border-radius:16px;padding:6px}
+.qicon svg{width:100%;height:52px;display:block}
+.qstem{font-size:clamp(18px,2.6vw,24px);margin:0}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fffdf5;border:3px solid #f0e9d6;box-shadow:0 4px 0 #e6dcc0;font-weight:700;padding:12px 14px}
+.opt .let{flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.opt.ok{background:#dcf6e4;border-color:var(--green);box-shadow:0 4px 0 #9ad3ae}
+.opt.no{background:#ffe3dd;border-color:#e0684b;box-shadow:0 4px 0 #f0b6a9}
+.opt[disabled]{cursor:default;opacity:.95}
+.fb{margin-top:14px;border-radius:18px;padding:14px;background:#f3f8fa;border-left:8px solid var(--teal)}
+.fb[hidden]{display:none}
+.fb.bad{background:#fff1ee;border-left-color:#e0684b}
+.fb.good{background:#effaf3;border-left-color:var(--green)}
+.fb strong{font-size:18px;display:block;margin-bottom:4px}
+.fb p{margin:0 0 10px}
+.rcard{background:#fff;border-radius:24px;padding:22px;text-align:center;box-shadow:0 6px 0 #efe4c4}
+.rcard h2{font-size:clamp(24px,4vw,34px);margin:6px 0}
+.stars{font-size:40px;letter-spacing:6px;color:#e6dcc0}
+.stars b{color:#f0b429}
+.mark{font-size:42px;font-weight:900;margin:6px 0;font-variant-numeric:tabular-nums}
+.mark span{font-size:18px;font-weight:800;color:#657c83}
+.rline{margin:2px 0;font-weight:700}
+.best{margin:10px 0;color:#657c83;font-weight:700;font-size:14px}
+.tip{background:#fff8df;border:2px dashed #e9d9a6;border-radius:16px;padding:12px;margin:14px 0;text-align:left;font-size:14px}
+@media(max-width:760px){
+  main{grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+  .stage{grid-column:1/-1;grid-row:1}
+  .stage svg#char{max-height:38vh}
+  .rack{grid-template-columns:repeat(3,1fr);grid-column:1/-1;gap:7px}
+  .item svg{height:62px}
+  .item{font-size:12px;padding:6px}
+  .bottom{padding:6px 12px 22px}
+  #hint{font-size:15px}
+  .qicon{width:60px;flex-basis:60px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="camo" width="48" height="36" patternUnits="userSpaceOnUse"><rect width="48" height="36" fill="#536d88"/><path d="M0 0H18L25 12 12 20 0 14M32 20L48 10V36H23Z" fill="#243d56"/><path d="M27 0H48V8L35 13M0 27L12 22 20 36H0" fill="#91a9b9"/></pattern>
+<g id="hat"><path d="M-57 10Q-66-34-8-42Q49-48 65-13L56 11Q0-1-57 10Z" fill="#263c56" stroke="#172b42" stroke-width="3"/><path d="M-55 10Q0-1 56 11" fill="none" stroke="#14283b" stroke-width="8"/><circle cx="35" cy="-15" r="10" fill="#f0cf74"/><path d="M35-22V-8M29-13Q35-4 41-13" stroke="#263c56" fill="none" stroke-width="2"/></g>
+<g id="shirt"><path d="M-30-45L-63-33-84 25-59 36-45 6-43 64H43L45 6 59 36 84 25 63-33 30-45 0-25Z" fill="url(#camo)" stroke="#263c56" stroke-width="3"/><path d="M0-25V64M-30-45L-15-20 0-25 15-20 30-45" stroke="#243b53" stroke-width="3" fill="none"/></g>
+<g id="pants"><path d="M-43-45H43L49 64H8L0-8-8 64H-49Z" fill="url(#camo)" stroke="#263c56" stroke-width="3"/><path d="M-43-34H43" stroke="#20374e" stroke-width="7"/></g>
+<g id="vest"><path d="M-42-46L-20-49-12-27H12L20-49 42-46 49 52H-49Z" fill="#273b4d" stroke="#162b3b" stroke-width="3"/><path d="M-30-40V-12M30-40V-12" stroke="#9ba9ad" stroke-width="6"/><rect x="-28" y="-17" width="56" height="20" rx="5" fill="#526878"/><g fill="#526878" stroke="#182c3c" stroke-width="2"><rect x="-40" y="14" width="24" height="29" rx="4"/><rect x="-12" y="14" width="24" height="29" rx="4"/><rect x="16" y="14" width="24" height="29" rx="4"/></g></g>
+<g id="boots" fill="#28333d" stroke="#17232d" stroke-width="3"><path d="M-46-36H-9V27H-63Q-69 13-46 7ZM9-36H46V7Q69 13 63 27H9Z"/><path d="M-40-25H-15M-40-15H-15M15-25H40M15-15H40" stroke="#8a9ba7"/></g>
+<g id="scope"><path d="M-30-35Q0-65 30-35" fill="none" stroke="#8fa7b6" stroke-width="5"/><rect x="-17" y="-10" width="34" height="20" rx="4" fill="#7d97a8" stroke="#12252f" stroke-width="2"/><g fill="#64809a" stroke="#12252f" stroke-width="3"><rect x="-38" y="-25" width="28" height="60" rx="9"/><rect x="10" y="-25" width="28" height="60" rx="9"/></g><ellipse cx="-24" cy="33" rx="13" ry="6" fill="#ffd76b" stroke="#8a6a1f" stroke-width="2.5"/><ellipse cx="24" cy="33" rx="13" ry="6" fill="#ffd76b" stroke="#8a6a1f" stroke-width="2.5"/><circle cx="-27" cy="31" r="3" fill="#fffaf0"/><circle cx="21" cy="31" r="3" fill="#fffaf0"/><path d="M-6-40 0-52 6-40" fill="none" stroke="#8fa7b6" stroke-width="4"/></g>
+</defs></svg>
+
+<header>
+  <div><small>MISI PENYAMARAN</small><h1>Siapa Saya?</h1></div>
+  <div class="hud">
+    <span class="badge" id="count">0 / 6</span>
+    <button id="mute" aria-pressed="false" title="Hidup/matikan bunyi">🔊 Bunyi</button>
+  </div>
+</header>
+
+<main id="play">
+  <div class="rack" id="left"></div>
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 260 420" id="char" role="img" aria-label="Watak kartun anggota PASKAL">
+      <g stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">
+        <path d="M87 268H173L178 378H139L130 303 121 378H82Z" fill="#758fa2"/>
+        <path d="M82 365H121V395H68Q62 383 82 378ZM139 365H178V378Q198 383 192 395H139Z" fill="#fafafa"/>
+        <path d="M89 169Q68 176 61 201L43 263Q39 277 51 281Q62 284 67 270L91 220M171 169Q192 176 199 201L217 263Q221 277 209 281Q198 284 193 270L169 220" fill="#eab28c"/>
+        <path d="M88 169L109 158H151L172 169 193 205 172 220 173 270H87L88 220 67 205Z" fill="#f5f0e6"/>
+        <rect x="114" y="139" width="32" height="34" rx="10" fill="#d99b76"/>
+        <ellipse cx="65" cy="105" rx="13" ry="20" fill="#eab28c"/>
+        <ellipse cx="195" cy="105" rx="13" ry="20" fill="#eab28c"/>
+        <path d="M65 86Q60 31 130 28Q200 31 195 86L190 123Q183 158 130 164Q77 158 70 123Z" fill="#f3c6a5"/>
+        <path d="M66 100Q45 43 88 25Q135 1 178 29Q207 46 195 100L181 68Q144 78 108 51Q99 76 77 79Z" fill="#3b302e"/>
+      </g>
+      <g fill="#49322e">
+        <path d="M85 86Q101 76 114 85L113 90Q100 85 86 91Z"/>
+        <path d="M146 85Q159 76 175 86L174 91Q160 85 147 90Z"/>
+        <g id="eyeL"><ellipse cx="101" cy="105" rx="14" ry="12"/><circle cx="105" cy="101" r="5" fill="#fff"/></g>
+        <g id="eyeR"><ellipse cx="159" cy="105" rx="14" ry="12"/><circle cx="163" cy="101" r="5" fill="#fff"/></g>
+      </g>
+      <g fill="#e79b87" opacity=".6" id="blush"><ellipse cx="84" cy="126" rx="11" ry="6"/><ellipse cx="176" cy="126" rx="11" ry="6"/></g>
+      <path id="mouth" d="M125 119Q130 124 135 119M117 137Q130 147 143 137" fill="none" stroke="#a65c50" stroke-width="3" stroke-linecap="round"/>
+      <g class="piece" id="p-pants"><use href="#pants" transform="translate(130 313)"/></g>
+      <g class="piece" id="p-shirt"><use href="#shirt" transform="translate(130 207)"/></g>
+      <g class="piece" id="p-vest"><use href="#vest" transform="translate(130 211)"/></g>
+      <g class="piece" id="p-boots"><use href="#boots" transform="translate(130 369)"/></g>
+      <g class="piece" id="p-hat"><use href="#hat" transform="translate(130 54) scale(1.12)"/></g>
+      <g class="piece" id="p-scope"><use href="#scope" transform="translate(130 232) scale(.72)"/></g>
+    </svg>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="reveal" id="reveal" role="dialog" aria-modal="true" hidden>
+      <small style="color:#ffdc78;font-weight:800;letter-spacing:2px">MISI BERJAYA!</small>
+      <h2>Anggota PASKAL</h2>
+      <p>Pasukan Khas Laut</p>
+      <div class="row">
+        <button class="primary" id="toQuiz">Jawab 6 soalan →</button>
+        <button id="close">Lihat watak lengkap</button>
+      </div>
+    </div>
+  </div>
+  <div class="rack" id="right"></div>
+</main>
+
+<div class="bottom" id="bottom">
+  <div id="hint" aria-live="polite">Pilih atau seret pakaian ke watak misteri.</div>
+  <button class="primary" id="finish" disabled>Dedahkan identiti</button>
+  <button id="reset">↻ Ulang</button>
+</div>
+
+<section class="panel" id="quiz" hidden>
+  <div class="qtop"><span class="badge" id="qcount">Soalan 1 / 6</span><div class="track"><i id="qbar"></i></div></div>
+  <div class="qcard">
+    <div class="qhead"><div class="qicon" id="qicon"></div><h2 class="qstem" id="qstem"></h2></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" hidden aria-live="polite">
+      <strong id="fbTitle"></strong>
+      <p id="fbBody"></p>
+      <button class="primary" id="next">Soalan seterusnya →</button>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="result" hidden>
+  <div class="rcard">
+    <small style="font-weight:800;letter-spacing:2px;color:#657c83">MISI TAMAT</small>
+    <h2 id="rTitle">Syabas!</h2>
+    <div class="stars" id="rStars" aria-label="Bintang"></div>
+    <p class="mark"><b id="rMark">0</b><span> / 100 markah</span></p>
+    <p class="rline" id="rLine"></p>
+    <p class="best" id="rBest"></p>
+    <div class="tip" id="rTip">Kosa kata: beret, seragam, penyamaran, taktikal, teropong. Cuba bina satu ayat lengkap bagi setiap perkataan.</div>
+    <button class="primary" id="again">Main semula</button>
+  </div>
+</section>
+
+<script>
+/* ---------- data ---------- */
+const ITEMS=[{k:'hat',label:'Beret'},{k:'shirt',label:'Baju'},{k:'pants',label:'Seluar'},{k:'vest',label:'Vest'},{k:'boots',label:'Kasut but'},{k:'scope',label:'Teropong'}];
+const STEM={
+  hat:'Apakah pekerjaan yang memakai beret ini?',
+  shirt:'Apakah yang menarik tentang corak baju ini?',
+  pants:'Di manakah pakaian ini biasanya digunakan?',
+  vest:'Apakah fungsi vest ini?',
+  boots:'Mengapakah watak ini memakai kasut but?',
+  scope:'Apakah kegunaan alat ini?'
+};
+const QUIZ=[
+  {k:'hat',sebab:'Beret ialah penutup kepala rasmi dalam sesetengah pasukan tentera dan keselamatan, dipakai bersama seragam lengkap.',
+   opts:[{t:'Anggota pasukan keselamatan seperti tentera laut',ok:1},{t:'Nelayan yang menangkap ikan di laut',ok:0},{t:'Juruterbang kapal terbang penumpang',ok:0}]},
+  {k:'shirt',sebab:'Corak samaran (kamuflase) menyerupai daun, dahan dan tanah, jadi pemakainya sukar dikesan.',
+   opts:[{t:'Corak samaran menyukarkan pemakainya dilihat di dalam hutan',ok:1},{t:'Coraknya berbunga dan berwarna terang',ok:0},{t:'Coraknya berjalur hitam putih seperti badan zebra',ok:0}]},
+  {k:'pants',sebab:'PASKAL berlatih di hutan dan di laut, jadi seragamnya dibuat daripada kain yang tahan lasak dan cepat kering.',
+   opts:[{t:'Di dalam hutan dan di laut semasa latihan ketenteraan',ok:1},{t:'Di dewan majlis perkahwinan',ok:0},{t:'Di dalam makmal sains sekolah',ok:0}]},
+  {k:'vest',sebab:'Vest taktikal mempunyai banyak poket untuk peluru, radio, air dan pelampung supaya kelengkapan mudah dicapai.',
+   opts:[{t:'Menyimpan peluru, radio dan kelengkapan lain',ok:1},{t:'Memanaskan badan sehingga berpeluh',ok:0},{t:'Menggantikan beg sekolah untuk membawa buku',ok:0}]},
+  {k:'boots',sebab:'Kasut but menutup buku lali dan tapaknya bergigi, jadi kaki tidak mudah cedera atau tergelincir di atas lumpur.',
+   opts:[{t:'Untuk melindungi kaki daripada lumpur, batu dan air',ok:1},{t:'Supaya dia kelihatan lebih tinggi daripada kawan-kawan',ok:0},{t:'Kerana kasut but lebih murah daripada selipar',ok:0}]},
+  {k:'scope',sebab:'Teropong membesarkan imej objek jauh, jadi anggota boleh meninjau kawasan tanpa perlu mendekat.',
+   opts:[{t:'Melihat objek yang jauh dengan lebih jelas',ok:1},{t:'Mengukur suhu air laut',ok:0},{t:'Merakam suara rakan di dalam hutan',ok:0}]}
+];
+const $=s=>document.querySelector(s);
+
+/* ---------- bunyi ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let muted=LS.get('paskal.mute','0')==='1', ac=null;
+function actx(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,f2,t,type,vol,delay){
+  if(muted)return;const c=actx();if(!c)return;
+  const o=c.createOscillator(),g=c.createGain(),now=c.currentTime+(delay||0);
+  o.type=type||'sine';o.frequency.setValueAtTime(f,now);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,now+t);
+  g.gain.setValueAtTime(.0001,now);
+  g.gain.exponentialRampToValueAtTime(vol,now+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,now+t);
+  o.connect(g).connect(c.destination);o.start(now);o.stop(now+t+.03);
+}
+const sfx={
+  pop(){tone(520,900,.09,'triangle',.20)},
+  tap(){tone(330,430,.06,'sine',.10)},
+  right(){tone(659,0,.10,'triangle',.18);tone(988,0,.16,'triangle',.18,.1)},
+  wrong(){tone(200,110,.24,'sawtooth',.13)},
+  win(){[523,659,784,1047].forEach((f,i)=>tone(f,0,.18,'triangle',.18,i*.13))}
+};
+
+/* ---------- keadaan ---------- */
+const worn=new Set();let drag=null,t0=0,qi=0,betul=0,answered=false,qOrder=[];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- wajah: mata ikut barang ---------- */
+function look(btn){
+  const svg=$('#char'),sr=svg.getBoundingClientRect();
+  let dx=0,dy=0;
+  if(btn){
+    const b=btn.getBoundingClientRect(),ex=sr.left+sr.width*(101/260),ey=sr.top+sr.height*(105/420);
+    dx=Math.max(-4,Math.min(4,((b.left+b.width/2)-ex)/60));
+    dy=Math.max(-3,Math.min(3,((b.top+b.height/2)-ey)/80));
+  }
+  $('#eyeL').setAttribute('transform',`translate(${dx} ${dy})`);
+  $('#eyeR').setAttribute('transform',`translate(${dx} ${dy})`);
+}
+function grin(){ $('#mouth').setAttribute('d','M124 118Q130 124 136 118M112 134Q130 158 148 134'); $('#blush').setAttribute('opacity','.9'); }
+
+/* ---------- konfeti ---------- */
+const fx=$('#fx');let parts=[],raf=0;
+function burst(n){
+  const st=$('#stage'),dpr=window.devicePixelRatio||1;
+  fx.width=st.clientWidth*dpr;fx.height=st.clientHeight*dpr;
+  const ctx=fx.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  const W=st.clientWidth,H=st.clientHeight;
+  const cols=['#ffd66b','#46a66b','#176e86','#e0684b','#ffffff','#f0b429'];
+  for(let i=0;i<n;i++){
+    const left=i%2===0;
+    parts.push({x:left?W*.14:W*.86,y:H*.74,vx:(left?1:-1)*(140+Math.random()*240),vy:-430-Math.random()*260,r:4+Math.random()*6,a:Math.random()*6.3,va:(Math.random()-.5)*12,c:cols[i%cols.length]});
+  }
+  if(!raf)raf=requestAnimationFrame(step);
+  function step(){
+    let last=performance.now();
+    (function loop(now){
+      const dt=Math.min(.05,(now-last)/1000);last=now;
+      ctx.clearRect(0,0,fx.width,fx.height);
+      parts=parts.filter(p=>p.y<st.clientHeight+30);
+      for(const p of parts){p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.7);ctx.restore();}
+      if(parts.length)raf=requestAnimationFrame(loop);else{raf=0;ctx.clearRect(0,0,fx.width,fx.height)}
+    })(performance.now());
+  }
+}
+
+/* ---------- pakaian ---------- */
+function equip(k,silent){
+  if(worn.has(k))return;
+  worn.add(k);
+  const g=$('#p-'+k);g.classList.add('on');
+  const b=$('#b-'+k);if(b){b.classList.add('on');b.setAttribute('aria-pressed','true')}
+  $('#count').textContent=worn.size+' / 6';
+  if(!silent)sfx.pop();
+  if(worn.size===6){
+    grin();sfx.win();burst(110);
+    $('#hint').textContent='Pakaian lengkap! Siapakah saya?';
+  }else{
+    $('#hint').textContent=STEM[k];
+  }
+  $('#finish').disabled=worn.size!==6;
+}
+function equipByButton(btn){
+  if(!t0)t0=Date.now();
+  look(btn);equip(btn.dataset.k);
+}
+
+/* ---------- kad barang + seret/tap (pointer, jalan pada skrin sentuh) ---------- */
+function buildRacks(){
+  $('#left').innerHTML='';$('#right').innerHTML='';
+  const order=shuffle(ITEMS.slice());
+  order.forEach((it,i)=>{
+    const b=document.createElement('button');
+    b.className='item';b.id='b-'+it.k;b.dataset.k=it.k;
+    b.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-label','Pakai '+it.label);
+    b.innerHTML=`<svg viewBox="-95 -75 190 155" aria-hidden="true"><use href="#${it.k}"/></svg><span>${it.label}</span>`;
+    b.addEventListener('pointerdown',e=>startDrag(e,b));
+    b.addEventListener('pointerenter',()=>look(b));
+    b.addEventListener('pointerleave',()=>{if(!drag)look(null)});
+    b.addEventListener('focus',()=>look(b));
+    b.addEventListener('blur',()=>look(null));
+    b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!t0)t0=Date.now();look(b);equip(it.k)}});
+    b.addEventListener('click',e=>{if(e.detail===0){/* keyboard sudah diurus */}});
+    (i<3?$('#left'):$('#right')).appendChild(b);
+  });
+}
+function startDrag(e,btn){
+  if(e.button!==undefined&&e.button>0)return;
+  actx();
+  drag={btn,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,ghost:null};
+  try{btn.setPointerCapture(e.pointerId)}catch(err){}
+  btn.addEventListener('pointermove',onMove);
+  btn.addEventListener('pointerup',onUp);
+  btn.addEventListener('pointercancel',onUp);
+}
+function onMove(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>10){
+    drag.moved=true;drag.btn.classList.add('drag');
+    const g=document.createElement('div');g.className='ghost';
+    g.innerHTML=`<svg viewBox="-95 -75 190 155"><use href="#${drag.btn.dataset.k}"/></svg>`;
+    document.body.appendChild(g);drag.ghost=g;look(drag.btn);
+  }
+  if(drag.ghost){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px'}
+}
+function onUp(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const {btn,moved,ghost}=drag;
+  btn.removeEventListener('pointermove',onMove);
+  btn.removeEventListener('pointerup',onUp);
+  btn.removeEventListener('pointercancel',onUp);
+  btn.classList.remove('drag');
+  if(ghost)ghost.remove();
+  const sr=$('#stage').getBoundingClientRect();
+  const over=e.clientX>=sr.left&&e.clientX<=sr.right&&e.clientY>=sr.top&&e.clientY<=sr.bottom;
+  drag=null;
+  if(moved&&!over){look(null);return}     /* dilepas di luar = batal */
+  equipByButton(btn);
+}
+
+/* ---------- kuiz ---------- */
+function startQuiz(){
+  $('#play').hidden=true;$('#bottom').hidden=true;$('#reveal').hidden=true;$('#count').hidden=true;
+  $('#quiz').hidden=false;$('#result').hidden=true;
+  qi=0;betul=0;qOrder=QUIZ.map(q=>({...q,opts:shuffle(q.opts.slice())}));
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderQ();
+}
+function renderQ(){
+  answered=false;
+  const q=qOrder[qi];
+  $('#qcount').textContent=`Soalan ${qi+1} / ${qOrder.length}`;
+  $('#qbar').style.width=((qi)/qOrder.length*100)+'%';
+  $('#qicon').innerHTML=`<svg viewBox="-95 -75 190 155" aria-hidden="true"><use href="#${q.k}"/></svg>`;
+  $('#qstem').textContent=STEM[q.k];
+  const box=$('#opts');box.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.type='button';
+    b.innerHTML=`<span class="let">${'ABC'[i]}</span><span>${o.t}</span>`;
+    b.onclick=()=>answer(i,b);
+    box.appendChild(b);
+  });
+  $('#fb').hidden=true;
+  $('#fb').className='fb';
+}
+function answer(i,btn){
+  if(answered)return;answered=true;
+  const q=qOrder[qi],opt=q.opts[i],right=!!opt.ok;
+  [...$('#opts').children].forEach((b,j)=>{b.disabled=true;if(q.opts[j].ok)b.classList.add('ok')});
+  if(right){betul++;sfx.right()}else{btn.classList.add('no');sfx.wrong()}
+  const fb=$('#fb');fb.hidden=false;fb.className='fb '+(right?'good':'bad');
+  const idxTepat=q.opts.findIndex(o=>o.ok);
+  $('#fbTitle').textContent=right?'Tepat!':'Belum tepat.';
+  $('#fbBody').textContent=(right?'':'Jawapan tepat: '+String.fromCharCode(65+idxTepat)+') '+q.opts[idxTepat].t+' — ')+q.sebab;
+  $('#next').textContent=(qi===qOrder.length-1)?'Lihat markah →':'Soalan seterusnya →';
+  $('#qbar').style.width=((qi+1)/qOrder.length*100)+'%';
+}
+$('#next').onclick=()=>{
+  sfx.tap();
+  if(qi<qOrder.length-1){qi++;renderQ();$('#quiz').scrollIntoView({behavior:'smooth',block:'start'})}
+  else showResult();
+};
+function showResult(){
+  const mark=40+betul*10, stars=mark>=90?3:mark>=70?2:mark>=50?1:0;
+  const secs=Math.max(1,Math.round((Date.now()-(t0||Date.now()))/1000));
+  const mm=Math.floor(secs/60),ss=String(secs%60).padStart(2,'0');
+  $('#quiz').hidden=true;$('#result').hidden=false;
+  $('#rTitle').textContent=mark===100?'Sempurna!':mark>=80?'Bagus!':mark>=60?'Boleh diperbaiki':'Cuba lagi';
+  $('#rStars').innerHTML='<b>'+'★'.repeat(stars)+'</b>'+'☆'.repeat(3-stars);
+  $('#rMark').textContent=mark;
+  $('#rLine').textContent=`${betul} / ${qOrder.length} soalan betul · 40 markah penyamaran · masa ${mm}:${ss}`;
+  const best=parseInt(LS.get('paskal.best','0'),10);
+  if(mark===100&&(!best||secs<best)){LS.set('paskal.best',String(secs));$('#rBest').textContent=`🎖️ Rekod baharu! Masa terbaik (100 markah): ${mm}:${ss}`}
+  else if(mark===100)$('#rBest').textContent=`Masa terbaik (100 markah): ${Math.floor(best/60)}:${String(best%60).padStart(2,'0')}`;
+  else $('#rBest').textContent='Dapat 100 markah untuk merekodkan masa terbaik.';
+  sfx.win();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- butang utama ---------- */
+$('#finish').onclick=()=>{sfx.tap();$('#reveal').hidden=false};
+$('#close').onclick=()=>{sfx.tap();$('#reveal').hidden=true};
+$('#toQuiz').onclick=()=>{sfx.tap();startQuiz()};
+$('#again').onclick=()=>{
+  sfx.tap();
+  $('#result').hidden=true;$('#quiz').hidden=true;$('#play').hidden=false;$('#bottom').hidden=false;
+  resetGame();window.scrollTo({top:0,behavior:'smooth'});
+};
+$('#reset').onclick=()=>{sfx.tap();resetGame()};
+function resetGame(){
+  worn.clear();parts=[];t0=0;qi=0;betul=0;answered=false;
+  ITEMS.forEach(({k})=>{
+    $('#p-'+k).classList.remove('on');
+    const b=$('#b-'+k);if(b){b.classList.remove('on','drag');b.setAttribute('aria-pressed','false')}
+  });
+  $('#count').textContent='0 / 6';$('#count').hidden=false;
+  $('#hint').textContent='Pilih atau seret pakaian ke watak misteri.';
+  $('#finish').disabled=true;$('#reveal').hidden=true;
+  $('#mouth').setAttribute('d','M125 119Q130 124 135 119M117 137Q130 147 143 137');
+  $('#blush').setAttribute('opacity','.6');
+  look(null);buildRacks();
+}
+/* ---------- suis bunyi ---------- */
+function paintMute(){$('#mute').textContent=muted?'🔇 Senyap':'🔊 Bunyi';$('#mute').setAttribute('aria-pressed',muted?'true':'false')}
+$('#mute').onclick=()=>{muted=!muted;LS.set('paskal.mute',muted?'1':'0');paintMute();if(!muted)sfx.pop()};
+paintMute();
+buildRacks();
+look(null);
+</script>
+</body></html>
